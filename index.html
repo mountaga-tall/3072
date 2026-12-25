@@ -102,5 +102,18 @@
   </div>
 
   <script src="script.js" defer></script>
+<style id="seasonal-greeting-style">
+#seasonal-greeting{position:relative;z-index:2147483000;display:none;box-sizing:border-box;width:100%;padding:12px 46px 12px 16px;text-align:center;color:#fff;background:linear-gradient(110deg,#08111f,#7dd3fc,#08111f);font:600 14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.02em;box-shadow:0 5px 22px rgba(0,0,0,.18);isolation:isolate}
+#seasonal-greeting[hidden]{display:none!important}#seasonal-greeting strong{font-size:clamp(15px,2.4vw,19px);letter-spacing:.04em}#seasonal-greeting .seasonal-sub{display:block;font-size:12px;font-weight:450;opacity:.9;margin-top:2px}
+#seasonal-greeting .seasonal-close{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(0,0,0,.12);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){#seasonal-greeting{background-size:200% 100%;animation:seasonal-shimmer 8s ease-in-out infinite alternate}@keyframes seasonal-shimmer{to{background-position:100% 0}}}
+@media(max-width:480px){#seasonal-greeting{padding:10px 42px 10px 10px;font-size:12px}#seasonal-greeting .seasonal-sub{font-size:11px}}
+</style>
+<script id="seasonal-greeting-script">
+(()=>{const now=Date.now(),year=2026,christmasStart=Date.UTC(year,11,25,0),christmasEnd=Date.UTC(year,11,26,0),newYearStart=Date.UTC(year,11,31,0),newYearEnd=Date.UTC(2027,0,6,0);let title="",sub="";
+if(now>=christmasStart&&now<christmasEnd){title="🎄 Joyeux Noël !";sub="Toute l’équipe de 3072 vous souhaite de merveilleuses fêtes."}
+else if(now>=newYearStart&&now<newYearEnd){title="✨ Bonne année 2027 !";sub="3072 vous souhaite une année pleine de réussite et de belles réussites."}
+if(!title)return;const show=()=>{if(document.getElementById("seasonal-greeting"))return;const bar=document.createElement("aside");bar.id="seasonal-greeting";bar.setAttribute("role","status");bar.setAttribute("aria-label",title);bar.innerHTML='<strong></strong><span class="seasonal-sub"></span><button class="seasonal-close" type="button" aria-label="Fermer la bannière">×</button>';bar.querySelector("strong").textContent=title;bar.querySelector(".seasonal-sub").textContent=sub;bar.querySelector("button").addEventListener("click",()=>bar.remove());document.body.prepend(bar)};if(document.body)show();else document.addEventListener("DOMContentLoaded",show,{once:true})})();
+</script>
 </body>
 </html>
